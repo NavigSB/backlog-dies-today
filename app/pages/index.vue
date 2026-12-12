@@ -7,8 +7,9 @@ import {
   filterAndSortTasks,
   taskStages,
   workSinceFeedback,
-} from '~/utils/taskMetrics'
+} from '~~/shared/utils/tasks'
 
+import type { AddRecordPayload, CreateTaskPayload } from '~~/shared/types'
 const { tasks, createTask, addRecord, importTasks, exportTasks } = useTasks()
 const { running, elapsedSeconds, start, stop } = useTaskClock(tasks)
 import { NOTICE_TIMEOUT_MS } from '~~/shared/constants'
@@ -20,7 +21,7 @@ const searchFilter = ref('')
 const stageFilter = ref('')
 const priorityFilter = ref('')
 const sortByFilter = ref<'feedback' | 'priority' | 'stage' | 'speed' | 'name'>('feedback')
-// ID of the task selected in the TaskHistoryPanel, which is used to compute the selectedHistoryTask object
+// ID of the task selected in the HistoryPanel, which is used to compute the selectedHistoryTask object
 const selectedHistoryId = ref('')
 // Timer for clearing the notice message after a few seconds
 let noticeTimer: ReturnType<typeof setTimeout> | undefined
@@ -35,7 +36,7 @@ const filteredTasks = computed(() => filterAndSortTasks(tasks.value, {
   priority: priorityFilter.value,
   sortBy: sortByFilter.value,
 }))
-// Task object representing the task selected in the TaskHistoryPanel
+// Task object representing the task selected in the HistoryPanel
 const selectedHistoryTask = computed(() => tasks.value.find(task => task.id === selectedHistoryId.value) ?? null)
 
 /**
@@ -55,7 +56,7 @@ function showNotice(message: string) {
  * Handles the creation of a new task and show a notice message
  * @param taskParams The parameters for the new task
  */
-function handleCreateTask(taskParams: any) {
+function handleCreateTask(taskParams: CreateTaskPayload) {
   try {
     createTask(taskParams)
     showNotice('Task created.')
@@ -68,7 +69,7 @@ function handleCreateTask(taskParams: any) {
  * Handles the addition of a new record and show a notice message
  * @param recordParams The parameters for the new record
  */
-function handleAddRecord(recordParams: any) {
+function handleAddRecord(recordParams: AddRecordPayload) {
   try {
     addRecord(recordParams)
     showNotice('Record saved.')
@@ -109,7 +110,7 @@ function resetFilters() {
 }
 
 /**
- * Selects a task in the TaskHistoryPanel and scrolls to it
+ * Selects a task in the HistoryPanel and scrolls to it
  * @param taskId The ID of the task to select
  */
 function selectHistory(taskId: string) {
@@ -146,7 +147,7 @@ function handleImport(file: File) {
 
       <ClockingPanel
         :tasks="tasks"
-        :running="running"
+        :running="running?.task"
         :elapsed-seconds="elapsedSeconds"
         @start="startTask"
         @stop="stopTask"
@@ -172,7 +173,7 @@ function handleImport(file: File) {
         />
         <TaskMatrix
           :tasks="filteredTasks"
-          :running-task-id="running?.taskId ?? null"
+          :running-task-id="running?.task.id ?? null"
           :average-work-per-day="avgAttentionPerDay"
           :work-since-feedback="workSinceFeedback"
           @open-history="selectHistory"
@@ -180,7 +181,7 @@ function handleImport(file: File) {
       </section>
 
       <section id="task-history" class="card">
-        <TaskHistoryPanel
+        <HistoryPanel
           :tasks="tasks"
           :selected-task="selectedHistoryTask"
           @update:task-id="selectedHistoryId = $event"
