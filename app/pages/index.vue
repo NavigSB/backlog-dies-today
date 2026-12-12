@@ -94,7 +94,8 @@ function startTask(taskId: string) {
  * Stops the currently running task. Show a notice message if no task is running
  */
 function stopTask() {
-  if (!running.value) return
+  if (!running.value)
+    return
   stop()
   showNotice('Work block saved. You are now inactive.')
 }
@@ -173,7 +174,7 @@ function handleImport(file: File) {
         />
         <TaskMatrix
           :tasks="filteredTasks"
-          :running-task-id="running?.task.id ?? null"
+          :running-task-id="running?.task?.id ?? null"
           :average-work-per-day="avgAttentionPerDay"
           :work-since-feedback="workSinceFeedback"
           @open-history="selectHistory"

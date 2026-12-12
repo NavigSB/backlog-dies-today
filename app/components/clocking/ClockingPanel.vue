@@ -46,7 +46,7 @@ function startTask() {
           {{ task.name }}
         </option>
       </select>
-      <button class="button primary" type="button" :disabled="!selectedTaskId" @click="startTask">
+      <button class="button primary" type="button" :disabled="!selectedTaskId && !running" @click="startTask">
         Start task
       </button>
       <button class="button danger" type="button" :disabled="!running" @click="emit('stop')">

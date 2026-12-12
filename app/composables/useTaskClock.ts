@@ -20,7 +20,7 @@ export function useTaskClock(tasks: Ref<Task[]>) {
         if (!active)
             return
 
-        const task = tasks.value.find(item => item.id === active.taskId)
+        const task = tasks.value.find(item => item.id === active.task?.id)
         const startMs = Date.parse(active.startedAt)
         const endMs = Date.now()
 
@@ -40,14 +40,19 @@ export function useTaskClock(tasks: Ref<Task[]>) {
     }
 
     function start(taskId: string) {
-        if (!taskId || !tasks.value.some(task => task.id === taskId))
+        if (!taskId)
             return
-        if (running.value?.taskId === taskId)
+
+        const taskToStart = tasks.value.find(item => item.id === taskId)
+        if (!taskToStart?.id || running.value?.task?.id === taskToStart?.id)
             return
 
         closeRunningBlock()
         const startedAt = new Date().toISOString()
-        running.value = { taskId, startedAt }
+        running.value = {
+            task: taskToStart,
+            startedAt
+        }
         now.value = Date.now()
     }
 
@@ -61,7 +66,7 @@ export function useTaskClock(tasks: Ref<Task[]>) {
             now.value = Date.now()
 
             // Clear a stale timer if its task was removed from the task list.
-            if (running.value && !tasks.value.some(task => task.id === running.value?.taskId))
+            if (running.value && !tasks.value.some(task => task.id === running.value?.task?.id))
                 running.value = null
         }, 1000)
     })
