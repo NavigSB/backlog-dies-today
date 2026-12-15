@@ -129,9 +129,9 @@ function handleImport(file: File) {
 </script>
 
 <template>
-  <div class="app-shell">
+  <div>
     <AppHeader
-      title="Task Decision Matrix"
+      title="Backlog Dies Today"
       subtitle="Clear task history and signals. You choose what to work on."
     >
       <template #actions>
