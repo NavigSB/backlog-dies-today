@@ -11,11 +11,3 @@ withDefaults(defineProps<{
     {{ message }}
   </div>
 </template>
-
-<style scoped>
-.empty {
-  padding: 28px;
-  color: var(--muted, #687386);
-  text-align: center;
-}
-</style>

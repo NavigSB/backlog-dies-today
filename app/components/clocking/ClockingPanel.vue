@@ -101,32 +101,6 @@ function startTask() {
   font: inherit;
 }
 
-.button {
-  padding: 9px 13px;
-  border: 1px solid #dce2ea;
-  border-radius: 8px;
-  background: #fff;
-  color: #18212f;
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.button:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
-.button.primary {
-  border-color: #2357a5;
-  background: #2357a5;
-  color: #fff;
-}
-
-.button.danger {
-  color: #a33c3c;
-}
-
 .clocking-time {
   margin-left: auto;
   font-size: 22px;

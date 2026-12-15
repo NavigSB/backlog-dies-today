@@ -48,31 +48,10 @@ function latestRecord(): TaskRecord | undefined {
 </template>
 
 <style scoped>
-.task-name { font-weight: 650; }
-.task-counts { font-size: 12px; }
-.priority { color: var(--gold, #a46800); font-weight: 700; }
-.muted { color: var(--muted, #687386); }
-.signal { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pill {
-  display: inline-block;
-  margin-left: 5px;
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: var(--blue2, #eaf1fc);
-  color: var(--blue, #2357a5);
+.task-name {
+  font-weight: 650;
+}
+.task-counts {
   font-size: 12px;
-  white-space: nowrap;
 }
-.btn {
-  border: 1px solid var(--line, #dce2ea);
-  border-radius: 8px;
-  padding: 9px 13px;
-  background: white;
-  color: var(--ink, #18212f);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-.btn:hover { background: #f2f5f9; }
-.btn.small { padding: 5px 9px; font-size: 13px; }
 </style>

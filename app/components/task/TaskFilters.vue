@@ -98,22 +98,4 @@ const sortByModel = computed({
   flex: 1;
   min-width: 220px;
 }
-
-label {
-  display: block;
-  margin-bottom: 5px;
-  color: #485468;
-  font-size: 13px;
-}
-
-input,
-select {
-  width: 100%;
-  border: 1px solid #cbd3de;
-  border-radius: 7px;
-  padding: 9px 10px;
-  background: white;
-  color: #18212f;
-  font: inherit;
-}
 </style>

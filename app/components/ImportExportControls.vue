@@ -33,7 +33,7 @@ function handleFileChange(event: Event) {
     </button>
     <input
       ref="fileInput"
-      class="file-input"
+      style="display: none;"
       type="file"
       accept="application/json,.json"
       aria-label="Choose a TDM JSON file to import"
@@ -41,9 +41,3 @@ function handleFileChange(event: Event) {
     >
   </div>
 </template>
-
-<style scoped>
-.file-input {
-  display: none;
-}
-</style>

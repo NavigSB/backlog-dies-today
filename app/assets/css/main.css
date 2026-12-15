@@ -89,7 +89,7 @@ textarea {
   padding: 9px 10px;
   border: 1px solid #cbd3de;
   border-radius: 7px;
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
 }
 
@@ -119,7 +119,7 @@ textarea {
   padding: 9px 13px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
   font-size: 14px;
   cursor: pointer;
@@ -132,7 +132,7 @@ textarea {
 .btn.primary {
   border-color: var(--blue);
   background: var(--blue);
-  color: #fff;
+  color: var(--white);
 }
 
 .btn.danger {
@@ -199,7 +199,7 @@ table {
   width: 100%;
   min-width: 780px;
   border-collapse: collapse;
-  background: #fff;
+  background: var(--white);
 }
 
 th,
@@ -251,4 +251,81 @@ tbody tr:last-child td {
   .card {
     padding: 14px;
   }
+}
+
+@media (max-width: 600px) {
+  .rowend {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .task-picker {
+    width: 100%;
+  }
+}
+
+.button {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button.primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--white);
+}
+
+.button.danger {
+  color: var(--red);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pill {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--blue2);
+  color: var(--blue);
+  font-size: 12px;
+}
+
+.pill.gold {
+  background: var(--goldbg);
+  color: var(--gold);
+}
+
+.empty {
+  padding: 28px;
+  color: var(--muted);
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  color: #485468;
+  font-size: 13px;
 }

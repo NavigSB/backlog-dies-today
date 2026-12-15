@@ -92,21 +92,6 @@ const events = computed<TimelineEvent[]>(() => {
   white-space: pre-wrap;
 }
 
-.pill {
-  display: inline-block;
-  margin-right: 5px;
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: var(--blue2, #eaf1fc);
-  color: var(--blue, #2357a5);
-  font-size: 12px;
-}
-
-.pill.gold {
-  background: var(--goldbg, #fff4d8);
-  color: var(--gold, #a46800);
-}
-
 .emptyhint {
   padding: 16px;
   color: var(--muted, #687386);

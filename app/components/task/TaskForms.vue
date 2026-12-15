@@ -144,10 +144,4 @@ function submitRecord() {
 .form-submit {
   align-items: end;
 }
-
-button:disabled,
-select:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
 </style>
