@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import TaskRow from './TaskRow.vue';
 
 const props = defineProps<{
   tasks: Task[]
@@ -25,36 +26,21 @@ const hasTasks = computed(() => props.tasks.length > 0)
           <th scope="col">Current stage</th>
           <th scope="col">Avg. attention/day</th>
           <th scope="col">Work since feedback</th>
-          <th scope="col"><span class="sr-only">Task actions</span></th>
+          <th scope="col">
+            <span class="sr-only">Task actions</span>
+          </th>
         </tr>
       </thead>
       <tbody v-if="hasTasks">
-        <tr v-for="task in tasks" :key="task.id">
-          <td>
-            <div class="taskname">
-              {{ task.name }}
-              <span v-if="runningTaskId === task.id" class="pill">Working now</span>
-            </div>
-            <div class="muted task-meta">
-              {{ task.records?.length ?? 0 }} records · {{ workBlockCount(task) }} work blocks
-            </div>
-          </td>
-          <td>
-            <span v-if="isHighPriority(task)" class="priority">★ Priority</span>
-            <span v-else class="muted">—</span>
-          </td>
-          <td>{{ currentStage(task) }}</td>
-          <td class="signal">{{ formatDuration(averageWorkPerDay(task) ?? null) }}/day</td>
-          <td class="signal">
-            <span v-if="workSinceFeedback(task) == null" class="muted">No feedback yet</span>
-            <template v-else>{{ formatDuration(workSinceFeedback(task) ?? null) }}</template>
-          </td>
-          <td>
-            <button class="btn small" type="button" @click="emit('open-history', task.id)">
-              History
-            </button>
-          </td>
-        </tr>
+        <TaskRow
+          v-for="task in tasks"
+          :task="task"
+          :is-running="runningTaskId === task.id"
+          :average-work-per-day="props.averageWorkPerDay(task) ?? 0"
+          :work-since-feedback="props.workSinceFeedback(task) ?? null"
+          :key="task.id"
+          @open-history="() => emit('open-history', task.id)"
+        />
       </tbody>
     </table>
 
