@@ -62,7 +62,13 @@ export function useTasks() {
         if (!task) throw new Error('Choose a task before saving a record.')
 
         const records = task.records ?? (task.records = [])
-        const latest = [...records].sort((a, b) => dateValue(b.createdAt) - dateValue(a.createdAt))[0]
+        const latest = [...records].sort((a, b) => {
+            const aDate = dateValue(a.createdAt)
+            const bDate = dateValue(b.createdAt)
+            if (aDate && bDate)
+                return bDate - aDate
+            return 0
+        })[0]
         const record: TaskRecord = {
             id: createId(),
             createdAt: new Date().toISOString(),
