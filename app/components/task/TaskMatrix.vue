@@ -24,7 +24,8 @@ const hasTasks = computed(() => props.tasks.length > 0)
           <th scope="col">Task</th>
           <th scope="col">Priority</th>
           <th scope="col">Current stage</th>
-          <th scope="col">Avg. attention/day</th>
+          <th scope="col">Attention rate</th>
+          <th scope="col">Target rate</th>
           <th scope="col">Work since feedback</th>
           <th scope="col">
             <span class="sr-only">Task actions</span>

@@ -13,6 +13,7 @@ export interface TaskRecord {
     stage?: string
     feedback?: boolean
     highPriority?: boolean
+    attentionRateGoal?: number
 }
 
 export interface WorkBlock {
