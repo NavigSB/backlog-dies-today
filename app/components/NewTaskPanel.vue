@@ -1,0 +1,64 @@
+<script setup lang="ts">
+const props = defineProps<{ tasks: Task[] }>()
+
+const emit = defineEmits<{
+  (event: 'create-task', payload: CreateTaskPayload): void
+}>()
+
+const taskName = ref('')
+const taskStage = ref('Initializing')
+const taskPriority = ref(false)
+
+function submitTask() {
+  const name = taskName.value.trim()
+  if (!name)
+    return
+
+  emit('create-task', {
+    name,
+    stage: taskStage.value.trim() || 'Initializing',
+    highPriority: taskPriority.value,
+  })
+
+  taskName.value = ''
+  taskStage.value = 'Initializing'
+  taskPriority.value = false
+}
+</script>
+
+<template>
+  <section class="card">
+    <h2>Add a task</h2>
+    <form @submit.prevent="submitTask">
+      <div class="fields">
+        <div class="field wide">
+          <label for="taskName">Task name</label>
+          <input
+            id="taskName"
+            v-model="taskName"
+            required
+            maxlength="180"
+            placeholder="What needs to be done?"
+          >
+        </div>
+        <div>
+          <label for="taskStage">Current stage</label>
+          <input id="taskStage" v-model="taskStage" maxlength="80">
+        </div>
+        <label class="check">
+          <input v-model="taskPriority" type="checkbox">
+          High priority
+        </label>
+        <div class="actions form-submit">
+          <button class="btn primary" type="submit">Create task</button>
+        </div>
+      </div>
+    </form>
+  </section>
+</template>
+
+<style scoped>
+.form-submit {
+  align-items: end;
+}
+</style>

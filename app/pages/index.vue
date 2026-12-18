@@ -142,10 +142,8 @@ function handleImport(file: File) {
         />
       </template>
     </AppHeader>
-
     <main class="wrap">
       <NoticeBanner v-if="notice" :message="notice" />
-
       <ClockingPanel
         :tasks="tasks"
         :running="running?.task"
@@ -153,13 +151,16 @@ function handleImport(file: File) {
         @start="startTask"
         @stop="stopTask"
       />
-
-      <TaskForms
-        :tasks="tasks"
-        @create-task="handleCreateTask"
-        @add-record="handleAddRecord"
-      />
-
+      <div class="grid">
+        <NewTaskPanel
+          :tasks="tasks"
+          @create-task="handleCreateTask"
+        />
+        <NewRecordPanel
+          :tasks="tasks"
+          @create-record="handleAddRecord"
+        />
+      </div>
       <section class="card">
         <div class="rowend">
           <h2>Task matrix</h2>
@@ -180,7 +181,6 @@ function handleImport(file: File) {
           @open-history="selectHistory"
         />
       </section>
-
       <section id="task-history" class="card">
         <HistoryPanel
           :tasks="tasks"
@@ -188,7 +188,6 @@ function handleImport(file: File) {
           @update:task-id="selectedHistoryId = $event"
         />
       </section>
-
       <AppFooter />
     </main>
   </div>
