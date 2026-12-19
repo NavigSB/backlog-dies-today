@@ -5,38 +5,38 @@ const emit = defineEmits<{
   (event: 'create-record', payload: AddRecordPayload): void
 }>()
 
-const recordTaskId = ref('')
-const recordStage = ref('')
-const recordPriority = ref(false)
-const recordMessage = ref('')
-const recordFeedback = ref(false)
+const taskId = ref('')
+const stage = ref('')
+const priority = ref(false)
+const message = ref('')
+const feedback = ref(false)
 
 const taskOptions = computed(() => props.tasks)
 
-// If the current recordTaskId doesn't match any of the tasks we received, just
+// If the current taskId doesn't match any of the tasks we received, just
 // set it to the first one by default
 watch(taskOptions, (tasks) => {
-  if (!tasks.some(task => task.id === recordTaskId.value))
-    recordTaskId.value = tasks[0]?.id ?? ''
+  if (!tasks.some(task => task.id === taskId.value))
+    taskId.value = tasks[0]?.id ?? ''
 }, { immediate: true })
 
 function submitRecord() {
-  if (!recordTaskId.value)
+  if (!taskId.value)
     return
 
   emit('create-record', {
-    taskId: recordTaskId.value,
-    message: recordMessage.value.trim(),
+    taskId: taskId.value,
+    message: message.value.trim(),
     // An empty stage means keep the task's current stage.
-    stage: recordStage.value.trim(),
-    feedback: recordFeedback.value,
-    highPriority: recordPriority.value,
+    stage: stage.value.trim(),
+    feedback: feedback.value,
+    highPriority: priority.value,
   })
 
-  recordStage.value = ''
-  recordPriority.value = false
-  recordMessage.value = ''
-  recordFeedback.value = false
+  stage.value = ''
+  priority.value = false
+  message.value = ''
+  feedback.value = false
 }
 </script>
 
@@ -50,7 +50,7 @@ function submitRecord() {
           <select
             id="recordTask"
             name="task"
-            v-model="recordTaskId"
+            v-model="taskId"
             required
             :disabled="!tasks.length"
           >
@@ -61,28 +61,28 @@ function submitRecord() {
           </select>
         </div>
         <div class="field">
-          <label for="recordStage">Stage after this record</label>
+          <label for="stage">Stage after this record</label>
           <input
-            id="recordStage"
+            id="stage"
             name="stage"
-            v-model="recordStage"
+            v-model="stage"
             maxlength="80"
             placeholder="Leave blank to keep current"
           />
         </div>
         <div class="field wide">
-          <label for="recordMessage">Progress / decision note</label>
+          <label for="message">Progress / decision note</label>
           <textarea
-            id="recordMessage"
+            id="message"
             name="message"
-            v-model="recordMessage"
+            v-model="message"
             placeholder="Short, commit-message-like note (optional)"
           />
         </div>
         <div class="options" aria-label="Record options">
           <label class="check">
             <input
-              v-model="recordPriority"
+              v-model="priority"
               type="checkbox"
               name="highPriority"
             />
@@ -90,7 +90,7 @@ function submitRecord() {
           </label>
           <label class="check">
             <input
-              v-model="recordFeedback"
+              v-model="feedback"
               type="checkbox"
               name="confirmedDirection"
             />
