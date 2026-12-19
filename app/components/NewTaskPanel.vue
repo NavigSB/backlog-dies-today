@@ -46,8 +46,8 @@ function submitTask() {
           <input id="taskStage" v-model="taskStage" maxlength="80">
         </div>
         <div class="options">
-          <label class="check">
-            <input v-model="taskPriority" type="checkbox">
+          <label class="inline-gap">
+            <input v-model="taskPriority" type="checkbox" class="check-input">
             High priority
           </label>
         </div>

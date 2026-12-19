@@ -29,7 +29,7 @@ const targetAttentionRatePerc = computed(() => {
         {{ props.task.name }}
         <span v-if="props.isRunning" class="pill">Working now</span>
       </div>
-      <div class="muted task-counts">
+      <div class="units">
         {{ props.task.records?.length ?? 0 }} records · {{ props.task.timeBlocks?.length ?? 0 }} work blocks
       </div>
     </td>
@@ -73,10 +73,6 @@ const targetAttentionRatePerc = computed(() => {
 <style scoped>
 .task-name {
   font-weight: 650;
-}
-
-.task-counts {
-  font-size: 12px;
 }
 
 .rate-values {

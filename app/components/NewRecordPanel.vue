@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { DEFAULT_ATTENTION_RATE_GOAL } from '~~/shared/constants';
+
 const props = defineProps<{ tasks: Task[] }>()
 
 const emit = defineEmits<{
@@ -7,6 +9,7 @@ const emit = defineEmits<{
 
 const taskId = ref('')
 const stage = ref('')
+const targetRate = ref(DEFAULT_ATTENTION_RATE_GOAL)
 const priority = ref(false)
 const message = ref('')
 const feedback = ref(false)
@@ -31,12 +34,14 @@ function submitRecord() {
     stage: stage.value.trim(),
     feedback: feedback.value,
     highPriority: priority.value,
+    attentionRateGoal: targetRate.value,
   })
 
   stage.value = ''
   priority.value = false
   message.value = ''
   feedback.value = false
+  targetRate.value = DEFAULT_ATTENTION_RATE_GOAL
 }
 </script>
 
@@ -70,6 +75,20 @@ function submitRecord() {
             placeholder="Leave blank to keep current"
           />
         </div>
+        <div class="field">
+          <label for="target-rate">Target attention rate</label>
+          <div class="inline-gap">
+            <input
+              type="number"
+              id="target-rate"
+              name="rate"
+              v-model="targetRate"
+              min="0"
+              step="5"
+            />
+            <span class="units">mins/day</span>
+          </div>
+        </div>
         <div class="field wide">
           <label for="message">Progress / decision note</label>
           <textarea
@@ -80,19 +99,21 @@ function submitRecord() {
           />
         </div>
         <div class="options" aria-label="Record options">
-          <label class="check">
+          <label class="inline-gap">
             <input
               v-model="priority"
               type="checkbox"
               name="highPriority"
+              class="check-input"
             />
             High priority
           </label>
-          <label class="check">
+          <label class="inline-gap">
             <input
               v-model="feedback"
               type="checkbox"
               name="confirmedDirection"
+              class="check-input"
             />
             Confirmed direction / meaningful feedback
           </label>

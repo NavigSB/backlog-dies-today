@@ -106,14 +106,14 @@ textarea {
   grid-column: 1 / -1;
 }
 
-.check {
+.inline-gap {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
 }
 
-.check input {
+.check-input {
   width: 16px; height: 16px;
   accent-color: var(--blue);
 }
@@ -177,6 +177,11 @@ select:disabled {
 
 .muted {
   color: var(--muted);
+}
+
+.units {
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .priority {
