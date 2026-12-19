@@ -45,20 +45,16 @@ function submitTask() {
           <label for="taskStage">Current stage</label>
           <input id="taskStage" v-model="taskStage" maxlength="80">
         </div>
-        <label class="check">
-          <input v-model="taskPriority" type="checkbox">
-          High priority
-        </label>
-        <div class="actions form-submit">
+        <div class="options">
+          <label class="check">
+            <input v-model="taskPriority" type="checkbox">
+            High priority
+          </label>
+        </div>
+        <div class="actions">
           <button class="btn primary" type="submit">Create task</button>
         </div>
       </div>
     </form>
   </section>
 </template>
-
-<style scoped>
-.form-submit {
-  align-items: end;
-}
-</style>
