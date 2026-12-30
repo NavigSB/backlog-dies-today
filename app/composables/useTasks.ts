@@ -155,6 +155,7 @@ function normalizeTask(value: unknown): Task {
             stage: stringValue(item.stage),
             feedback: Boolean(item.feedback),
             highPriority: Boolean(item.highPriority),
+            attentionRateGoal: Number(item.attentionRateGoal)
         }
     })
 

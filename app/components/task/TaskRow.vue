@@ -26,14 +26,19 @@ const attentionGoalString = computed(() => {
   return `${formatMinutesString(latestRecord.value?.attentionRateGoal ?? 0)}/day`
 })
 
-watch(targetAttentionRatePerc, () => {
+onMounted(() => {
+  updateProgressBar()
+})
+watch(targetAttentionRatePerc, updateProgressBar)
+
+function updateProgressBar() {
   const progressPerc = Math.min(100, Math.max(0, targetAttentionRatePerc.value ?? 0))
   const progressHue = (progressPerc / 100) * 120
   if (progressFillDiv.value) {
     progressFillDiv.value.style.width = `${progressPerc}%`
     progressFillDiv.value.style.background = `hsl(${progressHue}, 68%, 43%)`
   }
-})
+}
 </script>
 
 <template>

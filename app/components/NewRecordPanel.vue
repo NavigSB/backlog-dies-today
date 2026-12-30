@@ -84,7 +84,7 @@ function submitRecord() {
               name="rate"
               v-model="targetRate"
               min="0"
-              step="5"
+              step="1"
             />
             <span class="units">mins/day</span>
           </div>
