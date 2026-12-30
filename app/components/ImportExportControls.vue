@@ -4,6 +4,7 @@ import { ref } from 'vue'
 const emit = defineEmits<{
   (event: 'export'): void
   (event: 'import', file: File): void
+  (event: 'clear'): void
 }>()
 
 const fileInput = ref<HTMLInputElement | null>(null)
@@ -21,15 +22,25 @@ function handleFileChange(event: Event) {
   // Clear the input so the same file can be selected again.
   input.value = ''
 }
+
+function handleClearTasks() {
+  if (!window.confirm(`Are you sure you want to clear ALL tasks? Export your current data first if you want a backup.`)) {
+      return
+  }
+  emit('clear')
+}
 </script>
 
 <template>
   <div class="actions">
-    <button class="btn" type="button" @click="emit('export')">
+    <button class="button" type="button" @click="emit('export')">
       Export JSON
     </button>
-    <button class="btn" type="button" @click="openFilePicker">
+    <button class="button" type="button" @click="openFilePicker">
       Import JSON
+    </button>
+    <button class="button danger" type="button" @click="handleClearTasks">
+      Clear All Tasks
     </button>
     <input
       ref="fileInput"

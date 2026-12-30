@@ -52,7 +52,7 @@ function submitTask() {
           </label>
         </div>
         <div class="actions">
-          <button class="btn primary" type="submit">Create task</button>
+          <button class="button primary" type="submit">Create task</button>
         </div>
       </div>
     </form>

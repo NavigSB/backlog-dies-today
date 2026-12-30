@@ -83,7 +83,7 @@ function updateProgressBar() {
       <template v-else>{{ formatMinutesString(props.workSinceFeedback) }}</template>
     </td>
     <td>
-      <button class="btn small" type="button" @click="emit('open-history', props.task.id)">
+      <button class="button small" type="button" @click="emit('open-history', props.task.id)">
         History
       </button>
     </td>

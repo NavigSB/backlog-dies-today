@@ -10,7 +10,7 @@ import {
 } from '~~/shared/utils/tasks'
 
 import type { AddRecordPayload, CreateTaskPayload } from '~~/shared/types'
-const { tasks, createTask, addRecord, importTasks, exportTasks } = useTasks()
+const { tasks, createTask, addRecord, importTasks, exportTasks, clearTasks } = useTasks()
 const { running, elapsedSeconds, start, stop } = useTaskClock(tasks)
 import { NOTICE_TIMEOUT_MS } from '~~/shared/constants'
 
@@ -139,6 +139,7 @@ function handleImport(file: File) {
           :tasks="tasks"
           @export="exportTasks"
           @import="handleImport"
+          @clear="clearTasks"
         />
       </template>
     </AppHeader>
@@ -164,7 +165,7 @@ function handleImport(file: File) {
       <section class="card">
         <div class="rowend">
           <h2>Task matrix</h2>
-          <button class="btn small" type="button" @click="resetFilters">Reset filters</button>
+          <button class="button small" type="button" @click="resetFilters">Reset filters</button>
         </div>
         <TaskFilters
           v-model:search="searchFilter"

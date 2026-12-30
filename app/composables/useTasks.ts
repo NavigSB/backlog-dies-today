@@ -117,7 +117,11 @@ export function useTasks() {
         URL.revokeObjectURL(url)
     }
 
-    return { tasks, createTask, addRecord, importTasks, exportTasks }
+    function clearTasks(): void {
+        tasks.value = []
+    }
+
+    return { tasks, createTask, addRecord, importTasks, exportTasks, clearTasks }
 }
 
 function loadTasks(): Task[] {

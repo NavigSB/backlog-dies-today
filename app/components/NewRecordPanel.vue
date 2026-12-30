@@ -119,7 +119,7 @@ function submitRecord() {
           </label>
         </div>
         <div class="actions">
-          <button class="btn primary" type="submit" :disabled="!tasks.length">Save record</button>
+          <button class="button primary" type="submit" :disabled="!tasks.length">Save record</button>
         </div>
       </div>
     </form>
