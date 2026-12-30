@@ -53,7 +53,7 @@ const events = computed<TimelineEvent[]>(() => {
             <time :datetime="event.block.startedAt">{{ formatDate(event.block.startedAt) }}</time>
             – {{ event.block.endedAt ? formatTime(event.block.endedAt) : 'in progress' }}
           </span>
-          <strong>{{ formatDuration(event.block.durationSeconds ?? null) }}</strong>
+          <strong>{{ formatMinutesString((event.block.durationSeconds ?? -1) / 60) ?? null }}</strong>
         </div>
       </template>
     </article>

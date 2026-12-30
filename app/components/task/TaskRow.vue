@@ -11,6 +11,8 @@ const emit = defineEmits<{
   'open-history': [taskId: string]
 }>()
 
+const progressFillDiv = ref<HTMLElement>()
+
 const latestRecord = computed(() => {
   return [...(props.task.records ?? [])].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
@@ -19,6 +21,18 @@ const latestRecord = computed(() => {
 const targetAttentionRatePerc = computed(() => {
   if (latestRecord.value?.attentionRateGoal !== undefined)
     return (props.averageWorkPerDay / latestRecord.value.attentionRateGoal) * 100
+})
+const attentionGoalString = computed(() => {
+  return `${formatMinutesString(latestRecord.value?.attentionRateGoal ?? 0)}/day`
+})
+
+watch(targetAttentionRatePerc, () => {
+  const progressPerc = Math.min(100, Math.max(0, targetAttentionRatePerc.value ?? 0))
+  const progressHue = (progressPerc / 100) * 120
+  if (progressFillDiv.value) {
+    progressFillDiv.value.style.width = `${progressPerc}%`
+    progressFillDiv.value.style.background = `hsl(${progressHue}, 68%, 43%)`
+  }
 })
 </script>
 
@@ -40,12 +54,12 @@ const targetAttentionRatePerc = computed(() => {
     <td>{{ latestRecord?.stage || '—' }}</td>
     <td class="signal">
       <div class="rate-values">
-        <strong class="current-label">{{ formatDuration(props.averageWorkPerDay) }}/day</strong>
+        <strong class="current-label">{{ formatMinutesString(props.averageWorkPerDay) }}/day</strong>
         <span
           v-if="targetAttentionRatePerc !== undefined"
           class="attainment-label"
         >
-          {{ targetAttentionRatePerc }}% of target
+          {{ targetAttentionRatePerc.toFixed(2) }}% of target
         </span>
       </div>
       <div
@@ -53,14 +67,15 @@ const targetAttentionRatePerc = computed(() => {
         role="progressbar"
         :aria-label="`Attention rate progress for ${props.task.name}`"
         aria-valuemin="0"
+        aria-valuemax="100"
       >
-        <div class="progress-fill"></div>
+        <div ref="progressFillDiv" class="progress-fill"></div>
       </div>
     </td>
-    <td class="signal">{{ latestRecord?.attentionRateGoal }}</td>
+    <td class="signal"><strong>{{ attentionGoalString }}</strong></td>
     <td class="signal">
       <span v-if="props.workSinceFeedback === null" class="muted">No feedback yet</span>
-      <template v-else>{{ formatDuration(props.workSinceFeedback) }}</template>
+      <template v-else>{{ formatMinutesString(props.workSinceFeedback) }}</template>
     </td>
     <td>
       <button class="btn small" type="button" @click="emit('open-history', props.task.id)">
@@ -99,5 +114,11 @@ const targetAttentionRatePerc = computed(() => {
   overflow: hidden;
   border-radius: 99px;
   background: #edf0f4;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width .2s ease, background-color .2s ease;
 }
 </style>

@@ -48,16 +48,16 @@ export function workSinceFeedback(task: Task, now = Date.now()): number | null {
     }, 0)
 }
 
-/** Total recorded work-block seconds, including an active block through `now`. */
+/** Total recorded work-block minutes, including an active block through `now`. */
 export function totalTaskWork(task: Task, now = Date.now()): number {
     return (task.timeBlocks ?? []).reduce((total, block) => {
         if (typeof block.durationSeconds === 'number' && Number.isFinite(block.durationSeconds)) {
-            return total + Math.max(0, block.durationSeconds)
+            return total + Math.max(0, block.durationSeconds) / 60
         }
 
         const start = dateValue(block.startedAt)
         const end = dateValue(block.endedAt) ?? now
-        return total + (start === null ? 0 : Math.max(0, end - start) / 1000)
+        return total + (start === null ? 0 : Math.max(0, end - start) / (1000 * 60))
     }, 0)
 }
 

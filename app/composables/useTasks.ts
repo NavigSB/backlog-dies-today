@@ -1,3 +1,4 @@
+import { DEFAULT_ATTENTION_RATE_GOAL } from '~~/shared/constants'
 import { createId, isObject, stringValue } from '~~/shared/utils/typing'
 
 const STORAGE_KEY = 'tdm-prototype-v1'
@@ -49,6 +50,7 @@ export function useTasks() {
                 stage: payload.stage?.trim() || DEFAULT_STAGE,
                 feedback: false,
                 highPriority: Boolean(payload.highPriority),
+                attentionRateGoal: DEFAULT_ATTENTION_RATE_GOAL
             }],
             timeBlocks: [],
         }
@@ -76,6 +78,7 @@ export function useTasks() {
             stage: payload.stage?.trim() || latest?.stage || DEFAULT_STAGE,
             feedback: Boolean(payload.feedback),
             highPriority: Boolean(payload.highPriority),
+            attentionRateGoal: payload.attentionRateGoal,
         }
 
         records.push(record)
@@ -163,8 +166,10 @@ function normalizeTask(value: unknown): Task {
         }
         const endedAt = item.endedAt
         const duration = item.durationSeconds
-        if (typeof endedAt === 'string' || endedAt === null) block.endedAt = endedAt
-        if (typeof duration === 'number' && Number.isFinite(duration)) block.durationSeconds = duration
+        if (typeof endedAt === 'string' || endedAt === null)
+            block.endedAt = endedAt
+        if (typeof duration === 'number' && Number.isFinite(duration))
+            block.durationSeconds = duration
         return block
     })
 
