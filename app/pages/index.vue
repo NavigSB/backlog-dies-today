@@ -39,6 +39,10 @@ const filteredTasks = computed(() => filterAndSortTasks(tasks.value, {
 // Task object representing the task selected in the HistoryPanel
 const selectedHistoryTask = computed(() => tasks.value.find(task => task.id === selectedHistoryId.value) ?? null)
 
+useHead({
+  title: "Backlog Dies Today"
+})
+
 /**
  * Shows a notice message to the user for a few seconds
  * @param message The message to show
