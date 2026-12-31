@@ -5,8 +5,10 @@ const emit = defineEmits<{
   (event: 'create-task', payload: CreateTaskPayload): void
 }>()
 
+const DEFAULT_STAGE = 'Initializing'
+
 const taskName = ref('')
-const taskStage = ref('Initializing')
+const taskStage = ref(DEFAULT_STAGE)
 const taskPriority = ref(false)
 
 function submitTask() {
@@ -16,12 +18,12 @@ function submitTask() {
 
   emit('create-task', {
     name,
-    stage: taskStage.value.trim() || 'Initializing',
+    stage: taskStage.value.trim() || DEFAULT_STAGE,
     highPriority: taskPriority.value,
   })
 
   taskName.value = ''
-  taskStage.value = 'Initializing'
+  taskStage.value = DEFAULT_STAGE
   taskPriority.value = false
 }
 </script>
