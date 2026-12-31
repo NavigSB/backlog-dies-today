@@ -7,7 +7,7 @@ const emit = defineEmits<{
   (event: 'create-record', payload: AddRecordPayload): void
 }>()
 
-const taskId = ref('')
+const taskId = defineModel<string>()
 const stage = ref('')
 const targetRate = ref(DEFAULT_ATTENTION_RATE_GOAL)
 const priority = ref(false)

@@ -11,6 +11,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (event: 'open-history', taskId: string): void
+  (event: 'select-task', taskId: string): void
 }>()
 
 const hasTasks = computed(() => props.tasks.length > 0)
@@ -40,6 +41,7 @@ const hasTasks = computed(() => props.tasks.length > 0)
           :average-work-per-day="props.averageWorkPerDay(task) ?? 0"
           :work-since-feedback="props.workSinceFeedback(task) ?? null"
           :key="task.id"
+          @select-task="() => emit('select-task', task.id)"
           @open-history="() => emit('open-history', task.id)"
         />
       </tbody>

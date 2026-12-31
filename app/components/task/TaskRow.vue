@@ -9,6 +9,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   'open-history': [taskId: string]
+  'select-task': [taskId: string]
 }>()
 
 const progressFillDiv = ref<HTMLElement>()
@@ -83,9 +84,14 @@ function updateProgressBar() {
       <template v-else>{{ formatMinutesString(props.workSinceFeedback) }}</template>
     </td>
     <td>
-      <button class="button small" type="button" @click="emit('open-history', props.task.id)">
-        History
-      </button>
+      <div style="display: flex; flex-direction: column; gap: 5px;">
+        <button class="button small" type="button" @click="emit('select-task', props.task.id)">
+          Select
+        </button>
+        <button class="button small" type="button" @click="emit('open-history', props.task.id)">
+          History
+        </button>
+      </div>
     </td>
   </tr>
 </template>

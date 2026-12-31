@@ -21,6 +21,10 @@ const searchFilter = ref('')
 const stageFilter = ref('')
 const priorityFilter = ref('')
 const sortByFilter = ref<'feedback' | 'priority' | 'stage' | 'speed' | 'name'>('feedback')
+// Values for the task selectors for ClockingPanel and NewRecordPanel to connect it to TaskMatrix's select-task event so
+// that users can change those input values from the task table
+const clockingSelectedTask = ref<string | undefined>()
+const newRecordSelectedTask = ref<string | undefined>()
 // ID of the task selected in the HistoryPanel, which is used to compute the selectedHistoryTask object
 const selectedHistoryId = ref('')
 // Timer for clearing the notice message after a few seconds
@@ -114,6 +118,12 @@ function resetFilters() {
   sortByFilter.value = 'feedback'
 }
 
+function selectTask(taskId: string) {
+  clockingSelectedTask.value = taskId
+  newRecordSelectedTask.value = taskId
+  document.querySelector('#clocking-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+
 /**
  * Selects a task in the HistoryPanel and scrolls to it
  * @param taskId The ID of the task to select
@@ -150,6 +160,7 @@ function handleImport(file: File) {
     <main class="wrap">
       <NoticeBanner v-if="notice" :message="notice" />
       <ClockingPanel
+        v-model="clockingSelectedTask"
         :tasks="tasks"
         :running="running?.task"
         :elapsed-seconds="elapsedSeconds"
@@ -162,6 +173,7 @@ function handleImport(file: File) {
           @create-task="handleCreateTask"
         />
         <NewRecordPanel
+          v-model="newRecordSelectedTask"
           :tasks="tasks"
           @create-record="handleAddRecord"
         />
@@ -184,6 +196,7 @@ function handleImport(file: File) {
           :average-work-per-day="avgAttentionPerDay"
           :work-since-feedback="workSinceFeedback"
           @open-history="selectHistory"
+          @select-task="selectTask"
         />
       </section>
       <section id="task-history" class="card">

@@ -12,7 +12,7 @@ const emit = defineEmits<{
   stop: []
 }>()
 
-const selectedTaskId = ref(props.running?.id ?? '')
+const selectedTaskId = defineModel<string>()
 
 watch(() => props.running?.id, (taskId) => {
   selectedTaskId.value = taskId ?? ''
@@ -37,7 +37,7 @@ function startTask() {
 </script>
 
 <template>
-  <section class="clocking-panel">
+  <section id="clocking-panel" class="clocking-panel">
     <h2>Clocking</h2>
     <div class="clocking-controls">
       <select v-model="selectedTaskId" aria-label="Select task to work on">
