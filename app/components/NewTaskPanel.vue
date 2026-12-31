@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import { DEFAULT_STAGE } from '~~/shared/constants';
+
 const props = defineProps<{ tasks: Task[] }>()
 
 const emit = defineEmits<{
   (event: 'create-task', payload: CreateTaskPayload): void
 }>()
-
-const DEFAULT_STAGE = 'Initializing'
 
 const taskName = ref('')
 const taskStage = ref(DEFAULT_STAGE)

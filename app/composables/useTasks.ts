@@ -1,9 +1,7 @@
-import { DEFAULT_ATTENTION_RATE_GOAL } from '~~/shared/constants'
+import { DEFAULT_ATTENTION_RATE_GOAL, DEFAULT_STAGE } from '~~/shared/constants'
 import { createId, isObject, stringValue } from '~~/shared/utils/typing'
 
 const STORAGE_KEY = 'tdm-prototype-v1'
-const DEFAULT_STAGE = 'Initializing'
-const DEFAULT_ATTENTION_RATE = 30
 
 interface ImportData {
     tasks: unknown[]
@@ -79,7 +77,7 @@ export function useTasks() {
             stage: payload.stage?.trim() || latest?.stage || DEFAULT_STAGE,
             feedback: Boolean(payload.feedback),
             highPriority: Boolean(payload.highPriority),
-            attentionRateGoal: payload.attentionRateGoal ?? latest?.attentionRateGoal ?? DEFAULT_ATTENTION_RATE,
+            attentionRateGoal: payload.attentionRateGoal ?? latest?.attentionRateGoal ?? DEFAULT_ATTENTION_RATE_GOAL,
         }
 
         records.push(record)

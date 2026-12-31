@@ -1,3 +1,1 @@
 export const NOTICE_TIMEOUT_MS = 3500
-
-export const DEFAULT_ATTENTION_RATE_GOAL = 30
