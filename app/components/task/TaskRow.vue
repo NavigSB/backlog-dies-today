@@ -24,7 +24,7 @@ const targetAttentionRatePerc = computed(() => {
     return (props.averageWorkPerDay / latestRecord.value.attentionRateGoal) * 100
 })
 const attentionGoalString = computed(() => {
-  return `${formatMinutesString(latestRecord.value?.attentionRateGoal ?? 0)}/day`
+  return `${formatMinutesString(latestRecord.value?.attentionRateGoal ?? 0, { includeSeconds: false })}/day`
 })
 
 onMounted(() => {
