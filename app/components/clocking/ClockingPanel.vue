@@ -58,10 +58,10 @@ function startTask() {
     </div>
     <p class="clocking-status" aria-live="polite">
       <template v-if="activeTask">
-        Active: {{ activeTask.name }}. Switching tasks or going inactive saves this work block.
+        Active: {{ activeTask.name }}. Stopping the current active task saves this work block.
       </template>
       <template v-else>
-        No active task. The timer records work blocks only while a task is selected.
+        No active task. The timer records work blocks only once a task has been started.
       </template>
     </p>
   </section>
