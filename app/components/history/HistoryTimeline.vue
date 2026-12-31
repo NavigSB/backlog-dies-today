@@ -42,7 +42,10 @@ const events = computed<TimelineEvent[]>(() => {
             <span v-if="event.record.highPriority" class="pill gold">★ Priority</span>
           </span>
         </div>
-        <div class="stage">Stage: <strong>{{ event.record.stage || '—' }}</strong></div>
+        <div class="timeline-item">Stage: <strong>{{ event.record.stage || '—' }}</strong></div>
+        <div v-if="event.record.attentionRateGoal" class="timeline-item">
+          New Target Rate: <strong>{{ formatMinutesString(event.record.attentionRateGoal, { includeSeconds: false }) }}/day</strong>
+        </div>
         <p v-if="event.record.message" class="message">{{ event.record.message }}</p>
       </template>
 
@@ -83,7 +86,7 @@ const events = computed<TimelineEvent[]>(() => {
   font-size: 13px;
 }
 
-.stage {
+.timeline-item {
   margin-top: 6px;
 }
 
