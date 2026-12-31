@@ -75,6 +75,7 @@ const sortByModel = computed({
         <option value="priority">Priority</option>
         <option value="stage">Stage</option>
         <option value="speed">Avg. attention/day</option>
+        <option value="targetSpeed">Target attention/day</option>
         <option value="name">Task name</option>
       </select>
     </div>

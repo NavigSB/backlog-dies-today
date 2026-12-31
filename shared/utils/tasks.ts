@@ -11,6 +11,10 @@ export function currentStage(task: Task): string {
     return latestRecord(task)?.stage || '—'
 }
 
+export function currentTargetRate(task: Task): number {
+    return latestRecord(task)?.attentionRateGoal ?? 0
+}
+
 export function isHighPriority(task: Task) {
     return Boolean(latestRecord(task)?.highPriority)
 }
@@ -90,6 +94,7 @@ export function filterAndSortTasks(tasks: Task[], filters: TaskFilters = {}): Ta
         }
         if (sortBy === 'stage') return currentStage(a).localeCompare(currentStage(b))
         if (sortBy === 'speed') return avgAttentionPerDay(b) - avgAttentionPerDay(a)
+        if (sortBy === 'targetSpeed') return currentTargetRate(b) - currentTargetRate(a)
 
         const aWork = workSinceFeedback(a)
         const bWork = workSinceFeedback(b)

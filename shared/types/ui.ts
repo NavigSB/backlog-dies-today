@@ -1,1 +1,1 @@
-export type SortBy = 'feedback' | 'priority' | 'stage' | 'speed' | 'name'
+export type SortBy = 'feedback' | 'priority' | 'stage' | 'speed' | 'targetSpeed' | 'name'

@@ -20,7 +20,7 @@ const notice = ref('')
 const searchFilter = ref('')
 const stageFilter = ref('')
 const priorityFilter = ref('')
-const sortByFilter = ref<'feedback' | 'priority' | 'stage' | 'speed' | 'name'>('feedback')
+const sortByFilter = ref<SortBy>('feedback')
 // Values for the task selectors for ClockingPanel and NewRecordPanel to connect it to TaskMatrix's select-task event so
 // that users can change those input values from the task table
 const clockingSelectedTask = ref<string | undefined>()
