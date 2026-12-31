@@ -9,7 +9,7 @@ const emit = defineEmits<{
 
 const taskId = defineModel<string>()
 const stage = ref('')
-const targetRate = ref(DEFAULT_ATTENTION_RATE_GOAL)
+const targetRate = ref<number | ''>(DEFAULT_ATTENTION_RATE_GOAL)
 const priority = ref(false)
 const message = ref('')
 const feedback = ref(false)
@@ -34,14 +34,14 @@ function submitRecord() {
     stage: stage.value.trim(),
     feedback: feedback.value,
     highPriority: priority.value,
-    attentionRateGoal: targetRate.value,
+    attentionRateGoal: targetRate.value || undefined,
   })
 
   stage.value = ''
   priority.value = false
   message.value = ''
   feedback.value = false
-  targetRate.value = DEFAULT_ATTENTION_RATE_GOAL
+  targetRate.value = ''
 }
 </script>
 
@@ -72,7 +72,7 @@ function submitRecord() {
             name="stage"
             v-model="stage"
             maxlength="80"
-            placeholder="Leave blank to keep current"
+            placeholder="Leave blank for same"
           />
         </div>
         <div class="field">
@@ -85,6 +85,7 @@ function submitRecord() {
               v-model="targetRate"
               min="0"
               step="1"
+              placeholder="Leave blank for same"
             />
             <span class="units">mins/day</span>
           </div>

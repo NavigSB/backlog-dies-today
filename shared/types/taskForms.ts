@@ -10,5 +10,5 @@ export interface AddRecordPayload {
     stage: string
     feedback: boolean
     highPriority: boolean
-    attentionRateGoal: number
+    attentionRateGoal?: number
 }
